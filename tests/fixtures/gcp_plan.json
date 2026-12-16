@@ -1,0 +1,50 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.0",
+  "resource_changes": [
+    {
+      "address": "google_compute_instance.vm",
+      "mode": "managed",
+      "type": "google_compute_instance",
+      "name": "vm",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {"machine_type": "e2-small", "zone": "europe-west1-b"}
+      }
+    },
+    {
+      "address": "google_compute_instance.old",
+      "mode": "managed",
+      "type": "google_compute_instance",
+      "name": "old",
+      "change": {
+        "actions": ["delete"],
+        "before": {"machine_type": "e2-micro"},
+        "after": null
+      }
+    },
+    {
+      "address": "google_storage_bucket.logs",
+      "mode": "managed",
+      "type": "google_storage_bucket",
+      "name": "logs",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {"location": "EU"}
+      }
+    },
+    {
+      "address": "google_compute_instance.unknown",
+      "mode": "managed",
+      "type": "google_compute_instance",
+      "name": "unknown",
+      "change": {
+        "actions": ["update"],
+        "before": {"machine_type": "e2-micro"},
+        "after": {"machine_type": null}
+      }
+    }
+  ]
+}

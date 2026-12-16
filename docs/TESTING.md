@@ -3,27 +3,33 @@
 ## Running
 
 ```sh
-uv run pytest --cov=terraform_cost_diff   # tests with coverage report
-uv run python scripts/check.py      # every gate, as CI and the factory run it
+uv run pytest
+uv run pytest --cov=terraform_cost_diff
 ```
 
 ## Policy
 
-- Branch coverage of `src/terraform_cost_diff` must stay at or above 80 %; the gate fails below it.
-- Tests exercise the public API (`import terraform_cost_diff`) and assert every observable effect:
-  return values, raised exceptions and their messages.
-- Each bug fix starts with a failing test that reproduces it.
-- Tests are deterministic: no network, no wall clock, no dependence on test order.
+The tests run locally with pytest against checked-in plan fixtures. They do not
+call the network or a live cloud service. CLI tests use `capsys` to inspect
+stdout/stderr and `monkeypatch` to replace stdin where needed. Assertions cover
+observable output, return codes and raised errors.
 
 ## Tiers
 
-- Local tier (every gate run, coverage measured here): unit and property tests, plus conformance on small
-  fixtures kept in the repository.
-- CI tier: conformance that needs an external tool or a download. Mark them `@pytest.mark.conformance`; `scripts/check.py` deselects them locally
-  (unless `FABRICA_CI=1`). The CI `conformance` job sets `FABRICA_CI=1` and runs the full suite. Tools are installed
-  by the optional `ci/conformance-setup.sh` (bash, CI only; verify every download against a pinned SHA-256), and
-  tagged tests skip cleanly when their tool is missing.
+No separate conformance or skip tier is present in the supplied tests. All
+tests are normal pytest tests that run locally.
 
 ## Layout
 
-`tests/test_<module>.py` mirrors each public module. Shared fixtures go in `tests/conftest.py`.
+- `tests/test_cli.py` covers the CLI: reading a plan from a file, reading from
+  stdin with `-`, overriding a price book with `--price-file`, a missing plan
+  file, invalid plan JSON, an invalid price file, and importability of
+  `terraform_cost_diff.__main__`. It asserts exact Markdown rows, totals and
+  unpriced entries.
+- `tests/test_diff.py` covers provider mapping and diff computation. It imports
+  `Action`, `ResourceChange`, `compute_diff`, `load_bundled_prices`, `parse_plan`
+  and `provider_for`, and constructs resource changes with a `_change` helper.
+- `tests/fixtures/aws_plan.json` and `tests/fixtures/gcp_plan.json` are the plan
+  fixtures used by the CLI tests; the expected AWS output includes
+  `aws_instance.web` at `$7.44` and the GCP output includes unpriced-resource
+  reporting.

@@ -1,0 +1,26 @@
+{
+  "provider": "gcp",
+  "currency": "USD",
+  "entries": {
+    "google_compute_instance.e2-micro": {
+      "monthly": 6.1,
+      "date": "2025-01-15",
+      "source": "Google Cloud public Compute Engine pricing (us-central1)"
+    },
+    "google_compute_instance.e2-small": {
+      "monthly": 12.21,
+      "date": "2025-01-15",
+      "source": "Google Cloud public Compute Engine pricing (us-central1)"
+    },
+    "google_compute_instance.e2-medium": {
+      "monthly": 24.42,
+      "date": "2025-01-15",
+      "source": "Google Cloud public Compute Engine pricing (us-central1)"
+    },
+    "google_storage_bucket": {
+      "monthly": 0.2,
+      "date": "2025-01-15",
+      "source": "Google Cloud public Cloud Storage pricing (standard class, US)"
+    }
+  }
+}
