@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from collections.abc import Mapping
 from dataclasses import dataclass
-from enum import StrEnum
+from enum import Enum
 
 from .errors import MAX_MESSAGE_LENGTH, TerraformCostDiffError
 
@@ -13,8 +13,12 @@ from .errors import MAX_MESSAGE_LENGTH, TerraformCostDiffError
 MAX_PLAN_BYTES = 10 * 1024 * 1024
 
 
-class Action(StrEnum):
-    """Cost-relevant action applied to a resource by a plan."""
+class Action(Enum):
+    """Cost-relevant action applied to a resource by a plan.
+
+    Members hold their Terraform action name as ``value``; use
+    ``.value`` when a plain string is needed.
+    """
 
     CREATE = "create"
     UPDATE = "update"

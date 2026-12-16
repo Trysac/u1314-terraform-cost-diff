@@ -14,7 +14,7 @@ are never guessed.
 
 ## Install
 
-Python >= 3.11 is required. The package has no runtime dependencies.
+Python >= 3.10 is required. The package has no runtime dependencies.
 
 ```bash
 uv sync
