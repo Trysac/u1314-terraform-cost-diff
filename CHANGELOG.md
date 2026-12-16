@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Added: parse `terraform show -json` plans and render a per-resource monthly cost diff as Markdown from versioned bundled price files, with unknown resources listed as unpriced.
 - Initial project structure from the factory utility template.

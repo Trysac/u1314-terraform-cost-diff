@@ -1,0 +1,61 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.0",
+  "resource_changes": [
+    {
+      "address": "aws_instance.web",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "web",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {"instance_type": "t3.micro", "ami": "ami-0abcdef1234567890"}
+      }
+    },
+    {
+      "address": "aws_instance.db",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "db",
+      "change": {
+        "actions": ["delete", "create"],
+        "before": {"instance_type": "t3.small"},
+        "after": {"instance_type": "t3.medium"}
+      }
+    },
+    {
+      "address": "aws_instance.old",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "old",
+      "change": {
+        "actions": ["delete"],
+        "before": {"instance_type": "t3.micro"},
+        "after": null
+      }
+    },
+    {
+      "address": "aws_s3_bucket.data",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "data",
+      "change": {
+        "actions": ["update"],
+        "before": {"bucket": "data"},
+        "after": {"bucket": "data", "versioning": true}
+      }
+    },
+    {
+      "address": "aws_nat_gateway.gw",
+      "mode": "managed",
+      "type": "aws_nat_gateway",
+      "name": "gw",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {"allocation_id": "eipalloc-0123456789abcdef0"}
+      }
+    }
+  ]
+}

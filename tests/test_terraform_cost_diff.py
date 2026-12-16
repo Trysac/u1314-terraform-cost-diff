@@ -1,23 +1,24 @@
-"""Behavior tests for the public API of terraform_cost_diff."""
+"""Package-level tests: version, exports and the typed error."""
 
 from __future__ import annotations
 
-import pytest
-
-import terraform_cost_diff
-
-
-def test_normalize_trims_and_lowercases() -> None:
-    assert terraform_cost_diff.normalize("  Hello World ") == "hello world"
+import terraform_cost_diff as pkg
+from terraform_cost_diff import TerraformCostDiffError
 
 
-@pytest.mark.parametrize("value", ["", "   ", "\t\n"])
-def test_normalize_rejects_blank_input(value: str) -> None:
-    with pytest.raises(ValueError, match="must not be empty"):
-        terraform_cost_diff.normalize(value)
+def test_version() -> None:
+    assert pkg.__version__ == "0.1.0"
 
 
-def test_version_is_semver() -> None:
-    parts = terraform_cost_diff.__version__.split(".")
-    assert len(parts) == 3
-    assert all(part.isdigit() for part in parts)
+def test_all_exports_exist() -> None:
+    for name in pkg.__all__:
+        assert getattr(pkg, name) is not None
+
+
+def test_error_code_is_stable() -> None:
+    assert TerraformCostDiffError.code == "terraform_cost_diff_error"
+
+
+def test_error_message_is_truncated() -> None:
+    error = TerraformCostDiffError("x" * 500)
+    assert len(str(error)) == 200
